@@ -26,13 +26,12 @@
         // Method to display menu
         public static void DisplayMenu()
         {
-            Console.WriteLine("Choose a shape to create:");
-            Console.WriteLine("1. Circle");
-            Console.WriteLine("2. Rectangle");
-            Console.WriteLine("3. Square");
-            Console.WriteLine("4. Triangle");
-            Console.WriteLine("0. Exit");
-            Console.WriteLine();
+            Console.WriteLine("Choose a shape to create:\n" +
+                "1. Circle\n" +
+                "2. Rectangle\n" +
+                "3. Square\n" +
+                "4. Triangle\n" +
+                "0. Exit\n");
         }
 
         // Method to choose menu option
@@ -43,10 +42,16 @@
             switch (choice)
             {
                 case 1:
+                    CreateCircle();
+                    break;
                 case 2:
+                    CreateRectangle();
+                    break;
                 case 3:
+                    CreateSquare();
+                    break;
                 case 4:
-                    CreateShape(choice);
+                    CreateTriangle();
                     break;
                 case 0:
                     Console.WriteLine("Exiting the program.");
@@ -59,43 +64,52 @@
             return choice;
         }
 
-        // Method to create shape based on user choice
-        public static void CreateShape(int type)
+        // Method to create a Circle and add to Shapes list
+        public static void CreateCircle()
         {
-            // Each shape can be created as a Geometry type because it is the base class
-            Geometry shape;
+            Console.Write("Please write a radius for your circle: ");
+            double radius = GetDouble();
 
-            if (type == 1)
-            {
-                Console.Write("Please write a radius for your circle: ");
-                double radius = GetDouble();
-                shape = new Circle(radius);
-            }
-            else if (type == 2)
-            {
-                Console.Write("Please write the length of your rectangle: ");
-                double length = GetDouble();
-                Console.Write("Please write the width of your rectangle: ");
-                double width = GetDouble();
-                shape = new Rectangle(length, width);
-            }
-            else if (type == 3)
-            {
-                Console.Write("Please write the side length of your square: ");
-                double sideLength = GetDouble();
-                shape = new Square(sideLength);
-            }
-            else
-            {
-                Console.Write("Please write the length of side A of your triangle: ");
-                double sideA = GetDouble();
-                Console.Write("Please write the length of side B of your triangle: ");
-                double sideB = GetDouble();
-                Console.Write("Please write the length of side C of your triangle: ");
-                double sideC = GetDouble();
-                shape = new Triangle(sideA, sideB, sideC);
-            }
+            Geometry shape = new Circle(radius);
+            Shapes.Add(shape);
+        }
 
+        // Method to create a Rectangle and add to Shapes list
+        public static void CreateRectangle()
+        {
+            Console.Write("Please write the length of your rectangle: ");
+            double length = GetDouble();
+
+            Console.Write("Please write the width of your rectangle: ");
+            double width = GetDouble();
+
+            Geometry shape = new Rectangle(length, width);
+            Shapes.Add(shape);
+        }
+
+        // Method to create a Square and add to Shapes list
+        public static void CreateSquare()
+        {
+            Console.Write("Please write the side length of your square: ");
+            double sideLength = GetDouble();
+
+            Geometry shape = new Square(sideLength);
+            Shapes.Add(shape);
+        }
+
+        // Method to create a Triangle and add to Shapes list
+        public static void CreateTriangle()
+        {
+            Console.Write("Please write the length of side A of your triangle: ");
+            double sideA = GetDouble();
+
+            Console.Write("Please write the length of side B of your triangle: ");
+            double sideB = GetDouble();
+
+            Console.Write("Please write the length of side C of your triangle: ");
+            double sideC = GetDouble();
+
+            Geometry shape = new Triangle(sideA, sideB, sideC);
             Shapes.Add(shape);
         }
 
